@@ -159,3 +159,37 @@ plt.ylabel('Pontos Feitos (y)')
 plt.title('QB 2004: Pontos vs. Jardas/Tentativa (Reta Ajustada)')
 plt.legend()
 plt.show()
+
+## (e) Realize uma análise de resíduos para verificar as suposições do modelo de regressão.
+##Para isso, siga os seguintes passos:
+
+
+xbar = float(np.mean(X))
+ybar = float(np.mean(Y))
+sxx  = float(np.sum((X - xbar)**2))
+sxy  = float(np.sum((X - xbar)*(Y - ybar)))
+b1   = sxy / sxx
+b0   = ybar - b1 * xbar
+
+print("Variáveis para (e) disponíveis.")
+print(f"b0 = {b0:.6f}, b1 = {b1:.6f}, n = {len(X)}")
+
+# valores ajustados ŷi
+y_hat = b0 + b1 * X
+
+print("Primeiros 10 valores ajustados (ŷ):")
+for i in range(min(10, len(y_hat))):
+    print(f"{i+1:02d}) ŷ = {y_hat[i]:.6f}")
+
+# resíduos ei = yi - ŷi
+e = Y - y_hat
+
+print("Primeiros 10 resíduos (e = y - ŷ):")
+for i in range(min(10, len(e))):
+    print(f"{i+1:02d}) e = {e[i]:.6f}")
+
+# Tabela (i, y_obs, y_hat, residuo)
+linhas_para_mostrar = 10
+print(f"{'#':>3}  {'y_obs':>10}  {'y_hat':>10}  {'residuo':>10}")
+for i in range(min(linhas_para_mostrar, len(Y))):
+    print(f"{i+1:>3}  {Y[i]:>10.3f}  {y_hat[i]:>10.3f}  {e[i]:>10.3f}")
