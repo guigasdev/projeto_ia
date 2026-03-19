@@ -1,0 +1,7 @@
+POR GENTILEZA, LEMBRAR DE CRIAR O AMBIENTE VIRTUAL E INSTALAR AS BIBLIOTECAS REQUISITAS NO REQUIREMENTS.TXT
+
+
+COMMAND: py -m venv venv
+venv\Scripts\Activate
+py -m pip install -r requirements.txt
+
